@@ -1,0 +1,9 @@
+# Ignore ML models
+model/
+*.pkl
+*.joblib
+
+# Ignore datasets
+data/
+*.csv
+*.xlsx

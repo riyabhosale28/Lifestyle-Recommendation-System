@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset ="UTF-8">
+        <title>Lifestyle Recommendation System</title>
+       
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <body>
+        <header>
+            <h1>🧘 Lifestyle Recommendation System</h1>
+            <p>Predict Stress Level & Improve Your Lifestyle</p>
+        </header>
+        <main>
+            <section class="from-section">
+                <h2>User Lifestyle Details</h2>
+                <form id="lifestyleForm">
+                    <div class="grid">
+                        <input type="number" placeholder="Age" id="age" required>
+
+                        <select id="gender">
+                            <option value="">Gender</option>
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+
+                        <select id="occupation">
+                            <option value="">Occupation</option>
+                            <option value="0">Student</option>
+                            <option value="1">Employee</option>
+                            <option value="2">Self-Employed</option>
+                        </select>
+
+                        <select id="device">
+                    <option value="">Primary Device</option>
+                    <option value="0">Android</option>
+                    <option value="1">iOS</option>
+                </select>
+                <input type="number" step="0.1" placeholder="Daily Phone Usage (hrs)" id="phone">
+
+                <input type="number" step="0.1" placeholder="Social Media Usage (hrs)" id="social">
+
+                <input type="number" placeholder="App Usage Count" id="apps">
+
+                <input type="number" step="0.1" placeholder="Sleep Hours" id="sleep">
+
+                <input type="number" placeholder="Caffeine Intake (cups)" id="caffeine">
+
+                <input type="number" step="0.1" placeholder="Weekend Screen Time (hrs)" id="weekend">
+
+                <input type="number" placeholder="Productivity Score (1-10)" id="productivity">
+
+                    </div>
+                    <button type="submit">Predict & Recommend</button>
+                </form>
+            </section>
+            <section class="result-section" id="result">
+                <h2>Prediction Result</h2>
+                <p id="stressLevel"></p>
+                <ul id="recommendations"></ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>@ 2026 Lifestyle Recommendation System</p>
+        </footer>
+     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </body>  
+</html>
