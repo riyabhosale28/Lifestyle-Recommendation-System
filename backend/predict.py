@@ -72,16 +72,45 @@
 #     print("-", r)
 
 
+# import joblib
+# import numpy as np
+# import os
+
+# BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# model = joblib.load(os.path.join(BASE_DIR, "..", "model", "stress_model.pkl"))
+# scaler = joblib.load(os.path.join(BASE_DIR, "..", "model", "scaler.pkl"))
+
+# def predict_stress(user_data):
+#     data = np.array(user_data).reshape(1, -1)
+#     data_scaled = scaler.transform(data)
+#     return model.predict(data_scaled)[0]
+
 import joblib
-import numpy as np
-import os
+import pandas as pd
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model = joblib.load("../model/stress_model.pkl")
+scaler = joblib.load("../model/scaler.pkl")
 
-model = joblib.load(os.path.join(BASE_DIR, "..", "model", "stress_model.pkl"))
-scaler = joblib.load(os.path.join(BASE_DIR, "..", "model", "scaler.pkl"))
 
-def predict_stress(user_data):
-    data = np.array(user_data).reshape(1, -1)
-    data_scaled = scaler.transform(data)
-    return model.predict(data_scaled)[0]
+user_input = {
+    "Age": 22,
+    "Gender": 1,
+    "Occupation": 0,
+    "Device": 1,
+    "Productivity": 2,
+    "Daily_Phone_Hours": 8,
+    "Social_Media_Hours": 4,
+    "Weekend_Screen_Time_Hours": 9,
+    "Sleep_Hours": 5,
+    "App_Usage_Count": 30,
+    "Caffeine_Intake_Cups": 3
+}
+
+df = pd.DataFrame([user_input])
+
+scaled = scaler.transform(df)
+
+prediction = model.predict(scaled)
+
+print("Prediction:", prediction)
